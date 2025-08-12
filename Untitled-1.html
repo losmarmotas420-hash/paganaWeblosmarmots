@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Los Marmotas Grow Shop</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- Assuming the font from the image is a custom one, here's a placeholder for loading it.
+         For a real implementation, you'd convert the .ttf/.otf to .woff2/.woff and host it. -->
+    <style>
+        @font-face {
+            font-family: 'LosMarmotasFont';
+            src: url('https://placehold.co/LosMarmotasFont.woff2') format('woff2'), /* Placeholder URL */
+                 url('https://placehold.co/LosMarmotasFont.woff') format('woff');   /* Placeholder URL */
+            font-weight: normal;
+            font-style: normal;
+            font-display: swap;
+        }
+        body {
+            font-family: sans-serif; /* Fallback */
+        }
+        .font-losmarmotas {
+            font-family: 'LosMarmotasFont', sans-serif;
+        }
+        .bg-stars {
+            background-color: #000000;
+            background-image:
+                radial-gradient(white, rgba(255,255,255,.2) 2px, transparent 40px),
+                radial-gradient(white, rgba(255,255,255,.15) 1px, transparent 30px),
+                radial-gradient(white, rgba(255,255,255,.1) 2px, transparent 40px),
+                radial-gradient(rgba(255,255,255,.4), rgba(255,255,255,.1) 2px, transparent 30px);
+            background-size: 550px 550px, 350px 350px, 250px 250px, 150px 150px;
+            background-position: 0 0, 40px 60px, 130px 270px, 70px 100px;
+            animation: move-stars 300s linear infinite;
+        }
+        @keyframes move-stars {
+            from {background-position: 0 0, 40px 60px, 130px 270px, 70px 100px;}
+            to {background-position: -10000px 5000px, -10000px 5000px, -10000px 5000px, -10000px 5000px;}
+        }
+    </style>
+    <link rel="icon" href="http://googleusercontent.com/file_content/3" type="image/png">
+</head>
+<body class="bg-gray-100 text-gray-800">
+
+    <header class="bg-black text-white sticky top-0 z-50 shadow-lg shadow-green-500/20">
+        <nav class="container mx-auto px-6 py-3 flex justify-between items-center">
+            <div class="flex items-center">
+                <img src="http://googleusercontent.com/file_content/3" alt="Los Marmotas Grow Shop Logo" class="h-10 mr-3">
+                <h1 class="text-2xl font-bold text-white font-losmarmotas">Los Mar<span class="text-green-400">motas</span> Grow Shop</h1>
+            </div>
+            <div class="md:hidden">
+                <button id="menu-btn" class="text-white focus:outline-none">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+                </button>
+            </div>
+            <!-- Admin button always visible but only functional for login -->
+            <div class="hidden md:block">
+                <button id="admin-toggle-btn" class="bg-white text-black font-bold py-2 px-4 rounded-lg hover:bg-gray-200 transition">
+                    Gestión Admin
+                </button>
+            </div>
+        </nav>
+        <div id="mobile-menu" class="hidden md:hidden">
+            <a href="#catalogo" class="block py-2 px-4 text-sm hover:bg-gray-800">Catálogo</a>
+             <button id="admin-toggle-btn-mobile" class="block w-full text-left py-2 px-4 text-sm hover:bg-gray-800 text-white">
+                Gestión Admin
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <section id="hero" class="bg-stars text-white text-center py-20 px-6">
+            <div class="container mx-auto">
+                <img src="http://googleusercontent.com/file_content/3" alt="Los Marmotas Logo" class="mx-auto h-32 mb-6">
+                <h2 class="text-4xl md:text-6xl font-bold mb-4 font-losmarmotas">¡Bienvenidos a Los Mar<span class="text-green-400">motas</span> Grow Shop!</h2>
+                <p class="text-lg md:text-xl max-w-3xl mx-auto text-gray-300">
+                    Todo lo que tu cultivo necesita, con la mejor onda. Explora nuestro catálogo y haz tu pedido por WhatsApp.
+                </p>
+                <a href="#catalogo" class="mt-8 inline-block bg-green-500 text-black font-bold py-3 px-8 rounded-full text-lg hover:bg-green-600 transition-all duration-300 transform hover:scale-105 shadow-lg">
+                    Ver Productos
+                </a>
+            </div>
+        </section>
+
+        <section id="catalogo" class="py-16 bg-white">
+            <div class="container mx-auto px-6">
+                <h2 class="text-3xl font-bold text-center mb-12 font-losmarmotas">Nuestro Catálogo de Productos</h2>
+
+                <!-- Product Categories Filter -->
+                <div class="mb-8 flex flex-wrap justify-center gap-4">
+                    <button id="filter-all" class="filter-btn py-2 px-6 rounded-full bg-green-500 text-black font-bold hover:bg-green-600 transition" data-category="all">Todos</button>
+                    <button class="filter-btn py-2 px-6 rounded-full bg-gray-200 text-gray-800 font-semibold hover:bg-gray-300 transition" data-category="sustratos">Sustratos</button>
+                    <button class="filter-btn py-2 px-6 rounded-full bg-gray-200 text-gray-800 font-semibold hover:bg-gray-300 transition" data-category="fertilizantes">Fertilizantes</button>
+                    <button class="filter-btn py-2 px-6 rounded-full bg-gray-200 text-gray-800 font-semibold hover:bg-gray-300 transition" data-category="iluminacion">Iluminación</button>
+                    <button class="filter-btn py-2 px-6 rounded-full bg-gray-200 text-gray-800 font-semibold hover:bg-gray-300 transition" data-category="accesorios">Accesorios</button>
+                </div>
+
+                <div class="grid lg:grid-cols-3 gap-8">
+                    <div class="lg:col-span-2">
+                        <div id="product-list" class="grid sm:grid-cols-2 md:grid-cols-3 gap-6">
+                            <!-- Products will be rendered here by JS -->
+                        </div>
+                    </div>
+                    <div class="lg:col-span-1">
+                        <div class="bg-white p-6 rounded-lg shadow-lg sticky top-24">
+                            <h3 class="text-2xl font-bold mb-4 font-losmarmotas flex items-center">
+                                <span class="mr-2">🛒</span> Carrito
+                            </h3>
+                            <div id="cart-items" class="space-y-4 mb-4 max-h-64 overflow-y-auto">
+                                <p id="empty-cart-msg" class="text-gray-500">Tu carrito está vacío.</p>
+                            </div>
+                            <div class="border-t pt-4">
+                                <div class="flex justify-between items-center font-bold text-lg mb-4">
+                                    <span>Total:</span>
+                                    <span id="cart-total">$0.00</span>
+                                </div>
+                                <button id="checkout-btn" class="w-full bg-green-500 text-black font-bold py-3 px-4 rounded-lg hover:bg-green-600 transition disabled:bg-gray-400 disabled:cursor-not-allowed flex items-center justify-center">
+                                    <svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 20 20"><path d="M10.894 2.553a1 1 0 00-1.788 0l-7 14a1 1 0 001.169 1.409l5-1.429A1 1 0 009 15.571V11a1 1 0 112 0v4.571a1 1 0 00.725.962l5 1.428a1 1 0 001.17-1.408l-7-14z"></path></svg>
+                                    Finalizar Compra por WhatsApp
+                                </button>
+                                <button id="admin-login-btn" class="w-full bg-black text-white font-bold py-2 px-4 rounded-lg hover:bg-gray-800 transition mt-4">
+                                    Acceso Administrador
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Product Management Section (Now integrated into main content) -->
+        <section id="product-mgmt-section" class="py-16 bg-gray-100 hidden">
+            <div class="container mx-auto px-6">
+                 <div class="bg-white p-8 rounded-lg shadow-xl w-full max-w-2xl mx-auto my-8">
+                    <h3 class="text-2xl font-bold mb-6 text-center font-losmarmotas">Gestión de Productos</h3>
+                    
+                    <h4 id="form-title" class="text-xl font-bold mb-4">Añadir Nuevo Producto</h4>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8">
+                        <input type="text" id="product-form-name" placeholder="Nombre del Producto" class="p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500">
+                        <input type="number" id="product-form-price" placeholder="Precio" class="p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500">
+                        
+                        <div class="md:col-span-2">
+                            <input type="text" id="product-form-image-url" placeholder="URL de la Imagen (ej: https://ejemplo.com/imagen.jpg)" class="w-full p-3 mb-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500">
+                            <input type="file" id="product-form-image-file" accept="image/*" class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500">
+                            <p class="text-sm text-gray-500 mt-1">O selecciona un archivo local para previsualizar (no guarda permanentemente el archivo).</p>
+                            <div id="image-preview-container" class="mt-4 border border-gray-300 rounded-lg p-2 flex justify-center items-center min-h-[100px] bg-gray-50">
+                                <img id="product-image-preview" src="" alt="Vista previa de la imagen" class="max-w-full max-h-[200px] object-contain hidden">
+                                <span id="preview-placeholder" class="text-gray-400">Sin vista previa de imagen</span>
+                            </div>
+                        </div>
+
+                        <select id="product-form-category" class="p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500 md:col-span-2">
+                            <option value="">Selecciona Categoría</option>
+                            <option value="sustratos">Sustratos</option>
+                            <option value="fertilizantes">Fertilizantes</option>
+                            <option value="iluminacion">Iluminación</option>
+                            <option value="accesorios">Accesorios</option>
+                        </select>
+                        <button id="product-form-submit-btn" class="md:col-span-2 px-6 py-2 bg-green-500 text-black font-bold rounded-lg hover:bg-green-600 transition">Añadir Producto</button>
+                    </div>
+
+                    <h4 class="text-xl font-bold mb-4">Productos Existentes</h4>
+                    <div class="overflow-x-auto">
+                        <div id="existing-products-list" class="space-y-4 min-w-max">
+                            <!-- Existing products will be listed here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Admin Login Modal (still a modal) -->
+        <div id="admin-login-modal" class="fixed inset-0 bg-black bg-opacity-75 flex items-center justify-center hidden z-50">
+            <div class="bg-white p-8 rounded-lg shadow-xl w-full max-w-md">
+                <h3 class="text-2xl font-bold mb-6 text-center font-losmarmotas">Acceso Administrador</h3>
+                <input type="password" id="admin-password" placeholder="Contraseña" class="w-full p-3 mb-4 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500">
+                <div class="flex justify-end space-x-4">
+                    <button id="admin-cancel-btn" class="px-6 py-2 bg-gray-200 text-gray-800 rounded-lg hover:bg-gray-300 transition">Cancelar</button>
+                    <button id="admin-login-submit-btn" class="px-6 py-2 bg-green-500 text-black font-bold rounded-lg hover:bg-green-600 transition">Ingresar</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Custom Message Modal -->
+        <div id="message-modal" class="fixed inset-0 bg-black bg-opacity-75 flex items-center justify-center hidden z-50">
+            <div class="bg-white p-6 rounded-lg shadow-xl text-center">
+                <p id="message-modal-text" class="text-lg font-semibold mb-4"></p>
+                <button id="message-modal-close" class="px-4 py-2 bg-green-500 text-black rounded-lg hover:bg-green-600 transition">Cerrar</button>
+            </div>
+        </div>
+    </main>
+
+    <footer class="bg-black text-white py-8">
+        <div class="container mx-auto px-6 text-center text-gray-400">
+            <p>&copy; 2025 Los Marmotas Grow Shop. Todos los derechos reservados.</p>
+            <p class="text-sm mt-2">Este es un demo funcional. Para acceso completo, contacta al administrador.</p>
+        </div>
+    </footer>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Mobile menu toggle
+    const menuBtn = document.getElementById('menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    menuBtn.addEventListener('click', () => {
+        mobileMenu.classList.toggle('hidden');
+    });
+
+    // Custom Message Modal elements
+    const messageModal = document.getElementById('message-modal');
+    const messageModalText = document.getElementById('message-modal-text');
+    const messageModalClose = document.getElementById('message-modal-close');
+
+    function showMessage(message) {
+        messageModalText.textContent = message;
+        messageModal.classList.remove('hidden');
+    }
+
+    messageModalClose.addEventListener('click', () => {
+        messageModal.classList.add('hidden');
+    });
+
+    // Dummy data for products (this would ideally come from a database like Firestore)
+    let products = JSON.parse(localStorage.getItem('growshopProducts')) || [
+        { id: 1, name: 'Sustrato Premium 50L', price: 3500, image: 'https://placehold.co/400x400/000000/32CD32?text=Sustrato', category: 'sustratos' },
+        { id: 2, name: 'Fertilizante Bio-Grow', price: 2800, image: 'https://placehold.co/400x400/000000/32CD32?text=Fertilizante', category: 'fertilizantes' },
+        { id: 3, name: 'Kit Iluminación LED', price: 15000, image: 'https://placehold.co/400x400/000000/32CD32?text=Kit+LED', category: 'iluminacion' },
+        { id: 4, name: 'Maceta de Tela 10L', price: 900, image: 'https://placehold.co/400x400/000000/32CD32?text=Maceta', category: 'accesorios' },
+        { id: 5, name: 'Tijeras de Poda Pro', price: 1200, image: 'https://placehold.co/400x400/000000/32CD32?text=Tijeras', category: 'accesorios' },
+        { id: 6, name: 'Medidor de PH Digital', price: 4500, image: 'https://placehold.co/400x400/000000/32CD32?text=Medidor+PH', category: 'accesorios' },
+        { id: 7, name: 'Semillas Auto XXL', price: 2500, image: 'https://placehold.co/400x400/000000/32CD32?text=Semillas', category: 'sustratos' }, // Added for category demo
+        { id: 8, name: 'Regulador PH Down', price: 1500, image: 'https://placehold.co/400x400/000000/32CD32?text=PH+Down', category: 'fertilizantes' } // Added for category demo
+    ];
+
+    let cart = [];
+    const productList = document.getElementById('product-list');
+    const cartItemsContainer = document.getElementById('cart-items');
+    const cartTotalEl = document.getElementById('cart-total');
+    const emptyCartMsg = document.getElementById('empty-cart-msg');
+    const checkoutBtn = document.getElementById('checkout-btn');
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const filterAllButton = document.getElementById('filter-all'); // Get reference to 'Todos' button
+
+    // Admin elements
+    const adminLoginBtn = document.getElementById('admin-login-btn'); // Button in cart section
+    const adminToggleBtn = document.getElementById('admin-toggle-btn'); // Button in desktop header
+    const adminToggleBtnMobile = document.getElementById('admin-toggle-btn-mobile'); // Button in mobile menu
+    const adminLoginModal = document.getElementById('admin-login-modal'); // Renamed for clarity
+    const adminPasswordInput = document.getElementById('admin-password');
+    const adminCancelBtn = document.getElementById('admin-cancel-btn');
+    const adminLoginSubmitBtn = document.getElementById('admin-login-submit-btn');
+    const productMgmtSection = document.getElementById('product-mgmt-section'); // Renamed from modal
+    
+    // Product management form elements
+    const productFormName = document.getElementById('product-form-name');
+    const productFormPrice = document.getElementById('product-form-price');
+    const productFormImageUrl = document.getElementById('product-form-image-url');
+    const productFormImageFile = document.getElementById('product-form-image-file');
+    const productImagePreview = document.getElementById('product-image-preview');
+    const previewPlaceholder = document.getElementById('preview-placeholder');
+    const productFormCategory = document.getElementById('product-form-category');
+    const productFormSubmitBtn = document.getElementById('product-form-submit-btn');
+    const formTitle = document.getElementById('form-title');
+
+    const existingProductsList = document.getElementById('existing-products-list');
+
+    const ADMIN_PASSWORD = 'losmarmotasadmin'; // Simple admin password for demo
+    let isAdminLoggedIn = false; // New state variable
+    let editingProductId = null; // To track which product is being edited
+
+    function saveProductsToLocalStorage() {
+        localStorage.setItem('growshopProducts', JSON.stringify(products));
+    }
+
+    function renderProducts(filterCategory = 'all') {
+        productList.innerHTML = '';
+        const filteredProducts = filterCategory === 'all' 
+            ? products 
+            : products.filter(p => p.category === filterCategory);
+
+        if (filteredProducts.length === 0) {
+            productList.innerHTML = '<p class="col-span-full text-center text-gray-500">No hay productos en esta categoría.</p>';
+            return;
+        }
+
+        filteredProducts.forEach(product => {
+            const productCard = `
+                <div class="bg-white rounded-lg shadow-md overflow-hidden transform hover:scale-105 transition-transform duration-300">
+                    <img src="${product.image}" alt="${product.name}" class="w-full h-48 object-cover object-center" onerror="this.onerror=null;this.src='https://placehold.co/400x400/cccccc/333333?text=Imagen+No+Disp.'">
+                    <div class="p-4">
+                        <h4 class="text-lg font-bold">${product.name}</h4>
+                        <p class="text-sm text-gray-500 capitalize mb-2">Categoría: ${product.category || 'Sin Categoría'}</p>
+                        <p class="text-xl font-losmarmotas text-green-600 mb-4">$${product.price.toLocaleString('es-AR')}</p>
+                        <button data-id="${product.id}" class="add-to-cart-btn w-full bg-black text-white font-bold py-2 px-4 rounded-lg hover:bg-gray-800 transition">
+                            Añadir al Carrito
+                        </button>
+                    </div>
+                </div>
+            `;
+            productList.innerHTML += productCard;
+        });
+    }
+
+    function renderCart() {
+        cartItemsContainer.innerHTML = '';
+        if (cart.length === 0) {
+            cartItemsContainer.appendChild(emptyCartMsg);
+            emptyCartMsg.classList.remove('hidden');
+            checkoutBtn.disabled = true;
+        } else {
+            emptyCartMsg.classList.add('hidden');
+            cart.forEach(item => {
+                const cartItem = `
+                    <div class="flex justify-between items-center text-sm">
+                        <div>
+                            <p class="font-bold">${item.name}</p>
+                            <p class="text-gray-600">$${item.price.toLocaleString('es-AR')} x ${item.quantity}</p>
+                        </div>
+                        <button data-id="${item.id}" class="remove-from-cart-btn text-red-500 hover:text-red-700 font-bold">X</button>
+                    </div>
+                `;
+                cartItemsContainer.innerHTML += cartItem;
+            });
+            checkoutBtn.disabled = false;
+        }
+        updateCartTotal();
+    }
+
+    function updateCartTotal() {
+        const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+        cartTotalEl.textContent = `$${total.toLocaleString('es-AR')}`;
+    }
+
+    function addToCart(productId) {
+        const product = products.find(p => p.id === productId);
+        const cartItem = cart.find(item => item.id === productId);
+
+        if (product) {
+            if (cartItem) {
+                cartItem.quantity++;
+            } else {
+                cart.push({ ...product, quantity: 1 });
+            }
+            renderCart();
+        }
+    }
+    
+    function removeFromCart(productId) {
+        cart = cart.filter(item => item.id !== productId);
+        renderCart();
+    }
+
+    // Event listeners for product and cart actions
+    productList.addEventListener('click', (e) => {
+        if (e.target.classList.contains('add-to-cart-btn')) {
+            const productId = parseInt(e.target.getAttribute('data-id'));
+            addToCart(productId);
+        }
+    });
+    
+    cartItemsContainer.addEventListener('click', (e) => {
+        if (e.target.classList.contains('remove-from-cart-btn')) {
+            const productId = parseInt(e.target.getAttribute('data-id'));
+            removeFromCart(productId);
+        }
+    });
+
+    checkoutBtn.addEventListener('click', () => {
+        const phoneNumber = '541123956472';
+        let message = '¡Hola Los Marmotas Grow Shop! Estoy interesado en los siguientes productos:\n\n';
+        
+        cart.forEach(item => {
+            message += `- ${item.name} (x${item.quantity})\n`;
+        });
+        
+        const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+        message += `\nTotal estimado: $${total.toLocaleString('es-AR')}`;
+
+        const whatsappUrl = `https://api.whatsapp.com/send/?phone=${phoneNumber}&text=${encodeURIComponent(message)}&type=phone_number&app_absent=0`;
+        
+        window.open(whatsappUrl, '_blank');
+    });
+
+    // Product category filters
+    filterButtons.forEach(button => {
+        button.addEventListener('click', () => {
+            filterButtons.forEach(btn => {
+                btn.classList.remove('bg-green-500', 'text-black');
+                btn.classList.add('bg-gray-200', 'text-gray-800');
+            });
+            button.classList.remove('bg-gray-200', 'text-gray-800');
+            button.classList.add('bg-green-500', 'text-black');
+            
+            const category = button.getAttribute('data-category');
+            renderProducts(category);
+        });
+    });
+
+    // Admin functionality
+    adminLoginBtn.addEventListener('click', () => {
+        adminLoginModal.classList.remove('hidden');
+        adminPasswordInput.value = ''; // Clear password field
+    });
+
+    adminCancelBtn.addEventListener('click', () => {
+        adminLoginModal.classList.add('hidden');
+    });
+
+    adminLoginSubmitBtn.addEventListener('click', () => {
+        if (adminPasswordInput.value === ADMIN_PASSWORD) {
+            adminLoginModal.classList.add('hidden');
+            isAdminLoggedIn = true;
+            // Show admin management section and hide login button
+            productMgmtSection.classList.remove('hidden');
+            adminLoginBtn.classList.add('hidden'); // Hide cart login button
+            if (adminToggleBtn) adminToggleBtn.classList.remove('hidden'); // Show desktop header toggle
+            if (adminToggleBtnMobile) adminToggleBtnMobile.classList.remove('hidden'); // Show mobile menu toggle
+
+            resetProductForm();
+            renderExistingProducts();
+            showMessage('Has iniciado sesión como administrador.');
+            // Scroll to admin section for better UX after login
+            productMgmtSection.scrollIntoView({ behavior: 'smooth' });
+        } else {
+            showMessage('Contraseña incorrecta.');
+        }
+    });
+
+    // Toggle admin management section visibility
+    if (adminToggleBtn) {
+        adminToggleBtn.addEventListener('click', () => {
+            if (isAdminLoggedIn) {
+                productMgmtSection.classList.toggle('hidden');
+                adminToggleBtn.textContent = productMgmtSection.classList.contains('hidden') ? 'Gestión Admin' : 'Ocultar Gestión';
+                 if (!productMgmtSection.classList.contains('hidden')) {
+                    productMgmtSection.scrollIntoView({ behavior: 'smooth' });
+                }
+            } else {
+                adminLoginModal.classList.remove('hidden'); // Prompt login if not logged in
+            }
+        });
+    }
+
+    if (adminToggleBtnMobile) {
+        adminToggleBtnMobile.addEventListener('click', () => {
+            mobileMenu.classList.add('hidden'); // Close mobile menu first
+            if (isAdminLoggedIn) {
+                productMgmtSection.classList.toggle('hidden');
+                adminToggleBtnMobile.textContent = productMgmtSection.classList.contains('hidden') ? 'Gestión Admin' : 'Ocultar Gestión';
+                if (!productMgmtSection.classList.contains('hidden')) {
+                    productMgmtSection.scrollIntoView({ behavior: 'smooth' });
+                }
+            } else {
+                adminLoginModal.classList.remove('hidden'); // Prompt login if not logged in
+            }
+        });
+    }
+
+
+    function renderExistingProducts() {
+        existingProductsList.innerHTML = '';
+        products.forEach(product => {
+            const productItem = `
+                <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between p-3 border border-gray-200 rounded-lg">
+                    <div class="mb-2 sm:mb-0 sm:mr-4 flex-grow">
+                        <span class="font-semibold block sm:inline">${product.name}</span> 
+                        <span class="text-sm text-gray-600 block sm:inline sm:ml-2">($${product.price.toLocaleString('es-AR')})</span> 
+                        <span class="text-sm text-gray-500 block sm:inline sm:ml-2 capitalize">Categoría: ${product.category || 'Sin Categoría'}</span>
+                    </div>
+                    <div class="flex flex-col sm:flex-row gap-2">
+                        <button data-id="${product.id}" class="edit-product-btn px-3 py-1 bg-blue-100 text-blue-700 rounded-md hover:bg-blue-200 transition">Editar</button>
+                        <button data-id="${product.id}" class="delete-product-btn px-3 py-1 bg-red-100 text-red-700 rounded-md hover:bg-red-200 transition">Eliminar</button>
+                    </div>
+                </div>
+            `;
+            existingProductsList.innerHTML += productItem;
+        });
+
+        document.querySelectorAll('.delete-product-btn').forEach(button => {
+            button.addEventListener('click', (e) => {
+                const productId = parseInt(e.target.getAttribute('data-id'));
+                products = products.filter(p => p.id !== productId);
+                saveProductsToLocalStorage();
+                renderExistingProducts();
+                renderProducts(document.querySelector('.filter-btn.bg-green-500')?.dataset.category || 'all');
+                showMessage('Producto eliminado exitosamente.');
+            });
+        });
+
+        document.querySelectorAll('.edit-product-btn').forEach(button => {
+            button.addEventListener('click', (e) => {
+                const productId = parseInt(e.target.getAttribute('data-id'));
+                editProduct(productId);
+                productMgmtSection.scrollIntoView({ behavior: 'smooth' }); // Scroll to the form
+            });
+        });
+    }
+
+    // Image preview handling
+    productFormImageUrl.addEventListener('input', function() {
+        const url = this.value.trim();
+        if (url) {
+            productImagePreview.src = url;
+            productImagePreview.classList.remove('hidden');
+            previewPlaceholder.classList.add('hidden');
+        } else {
+            productImagePreview.classList.add('hidden');
+            previewPlaceholder.classList.remove('hidden');
+            productImagePreview.src = ''; // Clear image source
+        }
+    });
+
+    productFormImageFile.addEventListener('change', function() {
+        const file = this.files[0];
+        if (file) {
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                productImagePreview.src = e.target.result;
+                productImagePreview.classList.remove('hidden');
+                previewPlaceholder.classList.add('hidden');
+                // Optionally, copy the Data URL to the URL input, but warn about size/persistence
+                productFormImageUrl.value = e.target.result; 
+                showMessage('Imagen local cargada para previsualización. Para almacenamiento permanente, esta imagen debe ser una URL pública.');
+            };
+            reader.readAsDataURL(file);
+        } else {
+            productImagePreview.classList.add('hidden');
+            previewPlaceholder.classList.remove('hidden');
+            productImagePreview.src = ''; // Clear image source
+        }
+    });
+
+    function resetProductForm() {
+        formTitle.textContent = 'Añadir Nuevo Producto';
+        productFormSubmitBtn.textContent = 'Añadir Producto';
+        productFormName.value = '';
+        productFormPrice.value = '';
+        productFormImageUrl.value = ''; // Reset URL input
+        productFormImageFile.value = ''; // Reset file input
+        productImagePreview.classList.add('hidden'); // Hide preview
+        previewPlaceholder.classList.remove('hidden'); // Show placeholder
+        productImagePreview.src = ''; // Clear preview source
+        productFormCategory.value = '';
+        editingProductId = null;
+    }
+
+    function editProduct(productId) {
+        const product = products.find(p => p.id === productId);
+        if (product) {
+            console.log('Editing product:', product); // Debug log
+            formTitle.textContent = `Editar Producto: ${product.name}`;
+            productFormSubmitBtn.textContent = 'Guardar Cambios';
+            productFormName.value = product.name;
+            productFormPrice.value = product.price;
+            productFormImageUrl.value = product.image;
+            productFormCategory.value = product.category;
+            
+            // Set image preview
+            if (product.image) {
+                productImagePreview.src = product.image;
+                productImagePreview.classList.remove('hidden');
+                previewPlaceholder.classList.add('hidden');
+            } else {
+                productImagePreview.classList.add('hidden');
+                previewPlaceholder.classList.remove('hidden');
+            }
+            productFormImageFile.value = ''; // Clear file input when editing via URL
+            editingProductId = productId;
+        }
+    }
+
+    productFormSubmitBtn.addEventListener('click', () => {
+        const name = productFormName.value.trim();
+        const price = parseFloat(productFormPrice.value);
+        const image = productFormImageUrl.value.trim(); // Get image URL from text input
+        const category = productFormCategory.value;
+
+        if (!name) {
+            showMessage('Por favor, ingresa el Nombre del Producto.');
+            return;
+        }
+        if (isNaN(price) || price <= 0) {
+            showMessage('Por favor, ingresa un Precio válido (número mayor que cero).');
+            return;
+        }
+        if (!category) {
+            showMessage('Por favor, selecciona una Categoría para el producto.');
+            return;
+        }
+        // Image URL is optional but recommended, no strict validation for empty
+
+        if (editingProductId !== null) {
+            // Edit existing product
+            const index = products.findIndex(p => p.id === editingProductId);
+            if (index !== -1) {
+                products[index] = { ...products[index], name, price, image, category };
+                console.log('Product updated:', products[index]); // Debug log
+                showMessage('Producto editado exitosamente.');
+            }
+        } else {
+            // Add new product
+            const newId = products.length > 0 ? Math.max(...products.map(p => p.id)) + 1 : 1;
+            products.push({ id: newId, name, price, image, category });
+            console.log('Product added:', products[products.length - 1]); // Debug log
+            showMessage('Producto añadido exitosamente.');
+        }
+        saveProductsToLocalStorage();
+        renderExistingProducts();
+        
+        // After add/edit, reset the filter to "Todos" and render products
+        filterButtons.forEach(btn => {
+            btn.classList.remove('bg-green-500', 'text-black');
+            btn.classList.add('bg-gray-200', 'text-gray-800');
+        });
+        filterAllButton.classList.remove('bg-gray-200', 'text-gray-800');
+        filterAllButton.classList.add('bg-green-500', 'text-black');
+        renderProducts('all'); // Render all products after add/edit
+
+        resetProductForm();
+    });
+
+    // Initial renders
+    renderProducts();
+    renderCart();
+});
+</script>
+</body>
+</html>
